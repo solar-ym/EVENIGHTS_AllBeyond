@@ -44,6 +44,7 @@ public class Character : GameEntity
     protected Player activePlayer;
     public GameObject target;
     private float lockTime = 0.0f;
+    private InputSystem_Actions INSYSACTIONS;
 
     [Header("Visual Refs")]
     [SerializeField] private Image healthCircle;
@@ -56,6 +57,11 @@ public class Character : GameEntity
     private bool dashing = false;
 
     private Rigidbody2D rb;
+
+    private void Awake()
+    {
+        INSYSACTIONS = new InputSystem_Actions();
+    }
     protected override void Start()
     {
         base.Start();
@@ -75,6 +81,11 @@ public class Character : GameEntity
         currentHP = health;
 
         originalSpeed = speed;
+    }
+
+    private void OnEnable()
+    {
+        INSYSACTIONS.Player.Enable();
     }
 
     protected override void Update()
@@ -116,7 +127,14 @@ public class Character : GameEntity
             return;
         }
 
-        isMoving = joystick.isDragging;
+        // Defaults to this if this char is selected
+        MoveCharacter();
+    }
+
+    public virtual void MoveCharacter()
+    {
+        isMoving = joystick.isDragging || INSYSACTIONS.Player.Move.ReadValue<Vector2>() != Vector2.zero;
+        bool insysActionMoving = INSYSACTIONS.Player.Move.ReadValue<Vector2>() != Vector2.zero;
         animator.SetBool("isMoving", isMoving);
 
         if (isMoving && !dashing)
@@ -126,19 +144,35 @@ public class Character : GameEntity
                 Vector3 targetDir = target.transform.position - this.transform.position;
 
                 spriteRenderer.flipX = targetDir.x > 0 ? true : false;
-            } else
+            }
+            else
             {
-                spriteRenderer.flipX = joystick.Direction.x > 0 ? true : false;
+                if (insysActionMoving)
+                {
+                    spriteRenderer.flipX = INSYSACTIONS.Player.Move.ReadValue<Vector2>().x > 0 ? true : false;
+                } else
+                {
+                    spriteRenderer.flipX = joystick.Direction.x > 0 ? true : false;
+                }
             }
 
-            Vector3 newDir = joystick.GetDirAsVec3();
+            Vector3 newDir = Vector3.zero;
+            if (!PersistentValues.isKeyboard)
+            {
+                newDir = joystick.GetDirAsVec3();
+            }
+            else
+            {
+                Vector2 vec2Dir = INSYSACTIONS.Player.Move.ReadValue<Vector2>();
+                newDir = new Vector3(vec2Dir.x, vec2Dir.y, 0.0f);
+            }
+
             newDir.Normalize();
 
             newDir *= PersistentValues.speedMultiplier;
             rb.AddForce(newDir * speed * Time.deltaTime);
         }
     }
-
 
     protected virtual void TrackActiveTarget() 
     {
@@ -182,7 +216,20 @@ public class Character : GameEntity
 
     public void Dash()
     {
-        rb.AddForce(joystick.GetDirAsVec3() * dashSpeed * PersistentValues.speedMultiplier);
+        bool insysActionMoving = INSYSACTIONS.Player.Move.ReadValue<Vector2>() != Vector2.zero;
+
+        Vector3 dashDirection = Vector3.zero;
+
+        if (insysActionMoving)
+        {
+            Vector2 vec2Dir = INSYSACTIONS.Player.Move.ReadValue<Vector2>();
+            dashDirection = new Vector3(vec2Dir.x, vec2Dir.y, 0.0f);
+        } else
+        {
+            dashDirection = joystick.GetDirAsVec3();
+        }
+
+        rb.AddForce(dashDirection * dashSpeed * PersistentValues.speedMultiplier);
 
         dashing = true;
 
@@ -334,5 +381,12 @@ public class Character : GameEntity
         sp,
         spd,
         dashSpd
+    }
+
+    // Clean Up
+
+    private void OnDisable()
+    {
+        INSYSACTIONS.Player.Disable();
     }
 }

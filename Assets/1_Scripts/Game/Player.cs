@@ -38,11 +38,31 @@ public class Player : MonoBehaviour
     [HideInInspector] public float internalDashCD = 0.0f;
     [HideInInspector] public bool dashed = false;
 
+    private InputSystem_Actions INSYSACTIONS;
+
+    private void Awake()
+    {
+        INSYSACTIONS = new InputSystem_Actions();
+    }
     void Start()
     {
         characters.AddRange(GetComponentsInChildren<Character>());
         PersistentValues.isKeyboard = keyboard;
         Debug.Log("keyboard" + PersistentValues.isKeyboard);
+    }
+
+    private void OnEnable()
+    {
+        INSYSACTIONS.Player.Enable();
+
+        INSYSACTIONS.Player.Attack.performed += AC_UseNormalAttack;
+        INSYSACTIONS.Player.Skill.performed += AC_UseSkill;
+        INSYSACTIONS.Player.Eve.performed += AC_UseEve;
+        INSYSACTIONS.Player.Sprint.performed += AC_Dash;
+
+        INSYSACTIONS.Player.Switch1.performed += SwitchToAndromeda;
+        INSYSACTIONS.Player.Switch2.performed += SwitchToClaure;
+        INSYSACTIONS.Player.Switch3.performed += SwitchToShai;
     }
 
     private void Update()
@@ -52,7 +72,6 @@ public class Player : MonoBehaviour
         xpBarFill.fillAmount = experiencePts / (float)nextExpCap;
 
         PollBuffs();
-        if (PersistentValues.isKeyboard) PollKeyboardInputs();
 
         if (!inCombat) return;
         
@@ -78,32 +97,43 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void PollKeyboardInputs()
+    // ACTIVE CHAR SKILLS --------------------------------
+    public void AC_UseNormalAttack(InputAction.CallbackContext context)
     {
-        if (Keyboard.current.wKey.wasPressedThisFrame)
+        characters[activeCharIndex].FindEnemyTarget();
+        characters[activeCharIndex].UseNormalAttack();
+    }
+    public void AC_UseSkill(InputAction.CallbackContext context)
+    {
+        characters[activeCharIndex].FindEnemyTarget();
+        characters[activeCharIndex].UseSkill();
+    }
+    public void AC_UseEve(InputAction.CallbackContext context)
+    {
+        characters[activeCharIndex].FindEnemyTarget();
+        characters[activeCharIndex].UseEve();
+    }
+    public void AC_Dash(InputAction.CallbackContext context)
+    {
+        if (internalDashCD >= dashCooldown)
         {
-            characters[activeCharIndex].FindEnemyTarget();
-            characters[activeCharIndex].UseNormalAttack();
-        }
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            characters[activeCharIndex].FindEnemyTarget();
-            characters[activeCharIndex].UseSkill();
-        }
-        if (Keyboard.current.qKey.wasPressedThisFrame)
-        {
-            characters[activeCharIndex].FindEnemyTarget();
-            characters[activeCharIndex].UseEve();
-        }
-        if (Keyboard.current.shiftKey.wasPressedThisFrame)
-        {
-            if (internalDashCD >= dashCooldown)
-            {
-                GetActiveCharacter().Dash();
+            GetActiveCharacter().Dash();
 
-                dashed = true;
-            }
+            dashed = true;
         }
+    }
+    // ACTIVE CHAR SWITCH -----------------------------------
+    public void SwitchToAndromeda(InputAction.CallbackContext context)
+    {
+        SetActiveCharacter(0);
+    }
+    public void SwitchToClaure(InputAction.CallbackContext context)
+    {
+        SetActiveCharacter(1);
+    }
+    public void SwitchToShai(InputAction.CallbackContext context)
+    {
+        SetActiveCharacter(2);
     }
 
     private void CheckIfAllDead()
@@ -263,5 +293,19 @@ public class Player : MonoBehaviour
         public float life;
         public float lifeSpan;
         public bool hasBeenTriggered;
+    }
+
+    private void OnDisable()
+    {
+        INSYSACTIONS.Player.Attack.performed -= AC_UseNormalAttack;
+        INSYSACTIONS.Player.Skill.performed -= AC_UseSkill;
+        INSYSACTIONS.Player.Eve.performed -= AC_UseEve;
+        INSYSACTIONS.Player.Sprint.performed -= AC_Dash;
+
+        INSYSACTIONS.Player.Switch1.performed -= SwitchToAndromeda;
+        INSYSACTIONS.Player.Switch2.performed -= SwitchToClaure;
+        INSYSACTIONS.Player.Switch3.performed -= SwitchToShai;
+
+        INSYSACTIONS.Player.Disable();
     }
 }

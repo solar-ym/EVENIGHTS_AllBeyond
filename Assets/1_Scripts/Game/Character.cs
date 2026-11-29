@@ -157,7 +157,7 @@ public class Character : GameEntity
             }
 
             Vector3 newDir = Vector3.zero;
-            if (!PersistentValues.isKeyboard)
+            if (!insysActionMoving)
             {
                 newDir = joystick.GetDirAsVec3();
             }

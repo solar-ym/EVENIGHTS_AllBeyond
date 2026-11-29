@@ -178,6 +178,7 @@ public class Character : GameEntity
     {
         if (target == null) return;
 
+        bool insysActionMoving = INSYSACTIONS.Player.Move.ReadValue<Vector2>() != Vector2.zero;
         Vector3 newDir = Vector3.zero;
         Vector3 trackPos = target.transform.position;
 
@@ -202,7 +203,7 @@ public class Character : GameEntity
             rb.AddForce(newDir * speed * Time.deltaTime * PersistentValues.speedMultiplier);
             isMoving = true;
         }
-        else if (!joystick.isDragging && !activePlayer.inCombat)
+        else if (!joystick.isDragging && !activePlayer.inCombat && !insysActionMoving)
         {
             isMoving = false;
             spriteRenderer.flipX = activePlayer.GetActiveIsFlipped();

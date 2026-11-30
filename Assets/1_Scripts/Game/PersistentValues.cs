@@ -6,4 +6,7 @@ public static class PersistentValues
     public static float speedMultiplier = 250.0f;
 
     public static bool isKeyboard = false;
+
+    // VISUALS -----------------------------------
+    public static float day_time = 1.0f;
 }

@@ -671,6 +671,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 221314889167b15459fbb7b32c828dd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisualEntityAttacked
+  dmgFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.25
 --- !u!1 &4425210761332078523
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,6 +683,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8676849242828966323}
   - component: {fileID: 5985466003605607215}
+  - component: {fileID: 6841513342714712184}
   m_Layer: 3
   m_Name: Shadow
   m_TagString: Untagged
@@ -729,7 +732,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 5be18f7273c45354ebc13c59eb5478ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -753,7 +756,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.44313726}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -762,6 +765,23 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &6841513342714712184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4425210761332078523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0439e613064559b409bacfc8d18d7a70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisualShadow
+  shadowColor: {r: 0.107356705, g: 0, b: 0.254717, a: 1}
+  offset: {x: 0, y: 0, z: 0}
+  shadowOpacity: 0.634
+  shadowFalloff: -1.14
+  shadowLength: 0.5
 --- !u!1 &4895731901151161089
 GameObject:
   m_ObjectHideFlags: 0

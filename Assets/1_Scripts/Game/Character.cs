@@ -48,6 +48,7 @@ public class Character : GameEntity
 
     [Header("Visual Refs")]
     [SerializeField] private Image healthCircle;
+    private VisualShadow shadow;
 
     // Internal CD
     protected float internalNormalCD = 0.0f;
@@ -68,6 +69,7 @@ public class Character : GameEntity
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        shadow = GetComponentInChildren<VisualShadow>();
         rb = GetComponent<Rigidbody2D>();
 
         activePlayer = GetComponentInParent<Player>();
@@ -208,6 +210,7 @@ public class Character : GameEntity
             isMoving = false;
             spriteRenderer.flipX = activePlayer.GetActiveIsFlipped();
         }
+
     }
 
     public bool GetFlipped()

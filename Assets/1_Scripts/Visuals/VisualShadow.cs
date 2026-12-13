@@ -33,7 +33,8 @@ public class VisualShadow : MonoBehaviour
     private void FixedUpdate()
     {
         AdjustShadowDirection();
-        spriteRenderer.flipX = parentRenderer.flipX;
+        spriteRenderer.sprite = parentRenderer.sprite;
+        spriteRenderer.flipX = !parentRenderer.flipX;
     }
 
     private void InitializeShadow()

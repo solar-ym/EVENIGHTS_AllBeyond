@@ -108,6 +108,10 @@ PrefabInstance:
       value: Shai Attack
       objectReference: {fileID: 0}
     - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0
       objectReference: {fileID: 0}
@@ -118,6 +122,34 @@ PrefabInstance:
     - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key1.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1620337303823266849, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.m_ColorSpace
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2612370069582340373, guid: 4f2f048e7af87004c859e2101718985f, type: 3}
       propertyPath: m_Sprite

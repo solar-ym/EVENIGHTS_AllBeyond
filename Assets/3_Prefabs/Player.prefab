@@ -209,6 +209,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6451502932206271388, guid: 472835882184f3443abea763d7d3b728, type: 3}
+      propertyPath: m_LinearDamping
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7570621491979149936, guid: 472835882184f3443abea763d7d3b728, type: 3}
       propertyPath: m_Name
       value: Shai
@@ -234,6 +238,10 @@ PrefabInstance:
     - target: {fileID: 2308849033567260447, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
       propertyPath: m_Name
       value: Andromeda
+      objectReference: {fileID: 0}
+    - target: {fileID: 5467778429699979629, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
+      propertyPath: m_LinearDamping
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6745681192126240340, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -293,6 +301,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6058217532965748916}
     m_Modifications:
+    - target: {fileID: 380799012736936218, guid: 6a857c8d8c0d31548a60e09a923df0a1, type: 3}
+      propertyPath: m_LinearDamping
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2677815491637031624, guid: 6a857c8d8c0d31548a60e09a923df0a1, type: 3}
       propertyPath: m_Name
       value: Claure

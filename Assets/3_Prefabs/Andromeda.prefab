@@ -287,7 +287,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.8
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -1368,15 +1368,15 @@ ParticleSystem:
         m_NumAlphaKeys: 2
   UVModule:
     serializedVersion: 2
-    enabled: 0
-    mode: 0
+    enabled: 1
+    mode: 1
     timeMode: 0
     fps: 30
     frameOverTime:
       serializedVersion: 2
-      minMaxState: 1
+      minMaxState: 3
       scalar: 0.9999
-      minScalar: 0.9999
+      minScalar: 0
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -1487,7 +1487,9 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 5597564248131343736, guid: 70c7866e250f09140b9d1eb11d482d25, type: 3}
+    - sprite: {fileID: 6193290335882477365, guid: 70c7866e250f09140b9d1eb11d482d25, type: 3}
+    - sprite: {fileID: -1513079011, guid: 70c7866e250f09140b9d1eb11d482d25, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -5299,6 +5301,7 @@ GameObject:
   - component: {fileID: 7772103692783964089}
   - component: {fileID: 1901607292783396551}
   - component: {fileID: 8085707740170612439}
+  - component: {fileID: 9173258773842825684}
   m_Layer: 3
   m_Name: Andromeda
   m_TagString: Character
@@ -5573,6 +5576,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VisualEntityAttacked
   dmgFlashColor: {r: 1, g: 1, b: 1, a: 1}
   flashTime: 0.25
+--- !u!114 &9173258773842825684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2308849033567260447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbd58ad31a60714bafd72e63cd67daf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisualDash
+  animTime: 0.25
 --- !u!1 &3302361935647225145
 GameObject:
   m_ObjectHideFlags: 0

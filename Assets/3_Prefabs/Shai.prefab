@@ -1057,6 +1057,7 @@ GameObject:
   - component: {fileID: 4765344177064718345}
   - component: {fileID: 6227419123789745650}
   - component: {fileID: 2200294331517821923}
+  - component: {fileID: 2159183149437592178}
   m_Layer: 3
   m_Name: Shai
   m_TagString: Character
@@ -1332,6 +1333,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VisualEntityAttacked
   dmgFlashColor: {r: 1, g: 1, b: 1, a: 1}
   flashTime: 0.25
+--- !u!114 &2159183149437592178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7570621491979149936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbd58ad31a60714bafd72e63cd67daf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisualDash
+  animTime: 0.25
 --- !u!1 &8033114338243470439
 GameObject:
   m_ObjectHideFlags: 0

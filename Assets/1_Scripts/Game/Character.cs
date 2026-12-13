@@ -45,6 +45,7 @@ public class Character : GameEntity
     public GameObject target;
     private float lockTime = 0.0f;
     private InputSystem_Actions INSYSACTIONS;
+    private VisualDash visDash;
 
     [Header("Visual Refs")]
     [SerializeField] private Image healthCircle;
@@ -73,6 +74,8 @@ public class Character : GameEntity
         rb = GetComponent<Rigidbody2D>();
 
         activePlayer = GetComponentInParent<Player>();
+
+        visDash = GetComponentInParent<VisualDash>();   
 
         health = startingHealth;
         attack = startingAttack;
@@ -233,6 +236,7 @@ public class Character : GameEntity
             dashDirection = joystick.GetDirAsVec3();
         }
 
+        visDash.OnDash();
         rb.AddForce(dashDirection * dashSpeed * PersistentValues.speedMultiplier);
 
         dashing = true;

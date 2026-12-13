@@ -132,12 +132,12 @@ TextureImporter:
       name: new exp bar_0
       rect:
         serializedVersion: 2
-        x: 49
-        y: 208
-        width: 540
-        height: 67
+        x: 20
+        y: 76
+        width: 125
+        height: 125
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -154,12 +154,12 @@ TextureImporter:
       name: new exp bar_1
       rect:
         serializedVersion: 2
-        x: 529
-        y: 56
-        width: 127
-        height: 127
+        x: 171
+        y: 143
+        width: 520
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -172,11 +172,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: new exp bar_2
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 51
+        width: 538
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0e3ad59a4f5db45af18c77becd7351
+      internalID: 515497806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 79a40c50dca35754784158c411619d08
     internalID: 0
     vertices: []
     indices: 
@@ -184,10 +206,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       new exp bar_0: -4872298306629848250
       new exp bar_1: -7409128493886143039
+      new exp bar_2: 515497806
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

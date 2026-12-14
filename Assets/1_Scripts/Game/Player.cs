@@ -194,6 +194,8 @@ public class Player : MonoBehaviour
                 characters[i].isSelected = false;
             }
         }
+
+        EventList.TriggerEvent("ActiveCharSwitched");
     }
 
     public void AddEntropy()
@@ -276,6 +278,22 @@ public class Player : MonoBehaviour
     public void BuffAllCharacters(GameEntity.STATS stat, int modifier, float lifespan)
     {
         buffList.Add( new FLAT_BUFF(stat, modifier, lifespan) );
+    }
+
+    // OTHER
+
+    public Vector3 GetCurrentDirection()
+    {
+        bool insysActionMoving = INSYSACTIONS.Player.Move.ReadValue<Vector2>() != Vector2.zero;
+
+        if (GetActiveCharacter().joystick == null || insysActionMoving)
+        {
+            return INSYSACTIONS.Player.Move.ReadValue<Vector2>();
+        }
+        else
+        {
+            return GetActiveCharacter().joystick.GetDirAsVec3();
+        }
     }
 
     public struct FLAT_BUFF

@@ -5386,8 +5386,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7570621491979149936, guid: 472835882184f3443abea763d7d3b728, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5432495038306036680}
   m_SourcePrefab: {fileID: 100100000, guid: 472835882184f3443abea763d7d3b728, type: 3}
+--- !u!1 &1050288789882950871 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7570621491979149936, guid: 472835882184f3443abea763d7d3b728, type: 3}
+  m_PrefabInstance: {fileID: 7458840816351884967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5432495038306036680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050288789882950871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aec649ed3167494f85160094e7c31c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ViewableObj
+  functionToCall: []
+  eventToTrigger: []
+  triggerOnLeave: 0
+  repeatable: 1
+  activated: 1
+  timeOutSeconds: 1
+  hasBeenActivated: 0
+  hasBeenSeen: 0
 --- !u!4 &7756364373256419691 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 875673571872411596, guid: 472835882184f3443abea763d7d3b728, type: 3}
@@ -5544,13 +5572,41 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2308849033567260447, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6641035367360740339}
   m_SourcePrefab: {fileID: 100100000, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
 --- !u!4 &3548305896660302001 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6745681192126240340, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
   m_PrefabInstance: {fileID: 7828210683424255717}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5524168323902497274 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2308849033567260447, guid: ee618c9f01a010c4c96632468fc848b7, type: 3}
+  m_PrefabInstance: {fileID: 7828210683424255717}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6641035367360740339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5524168323902497274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aec649ed3167494f85160094e7c31c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ViewableObj
+  functionToCall: []
+  eventToTrigger: []
+  triggerOnLeave: 0
+  repeatable: 1
+  activated: 1
+  timeOutSeconds: 1
+  hasBeenActivated: 0
+  hasBeenSeen: 0
 --- !u!1001 &8139494629339231306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5698,10 +5754,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2677815491637031624, guid: 6a857c8d8c0d31548a60e09a923df0a1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3564486763119362604}
   m_SourcePrefab: {fileID: 100100000, guid: 6a857c8d8c0d31548a60e09a923df0a1, type: 3}
 --- !u!4 &3425736814375536683 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6881467549849222241, guid: 6a857c8d8c0d31548a60e09a923df0a1, type: 3}
   m_PrefabInstance: {fileID: 8139494629339231306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6187040152719115906 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2677815491637031624, guid: 6a857c8d8c0d31548a60e09a923df0a1, type: 3}
+  m_PrefabInstance: {fileID: 8139494629339231306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3564486763119362604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6187040152719115906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aec649ed3167494f85160094e7c31c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ViewableObj
+  functionToCall: []
+  eventToTrigger: []
+  triggerOnLeave: 0
+  repeatable: 1
+  activated: 1
+  timeOutSeconds: 1
+  hasBeenActivated: 0
+  hasBeenSeen: 0

@@ -9,15 +9,15 @@ public class ViewableObj : Interactable
     [Header("Config")]
     public bool triggerOnLeave = false;
     public bool repeatable = true;
+    public bool activated = true;
     [SerializeField] private float timeOutSeconds = 1.0f;
 
-    protected bool hasBeenActivated = false;
-    private bool hasBeenSeen = false;
+    [HideInInspector] public bool hasBeenActivated = false;
+    [HideInInspector] public bool hasBeenSeen = false;
     private float time = 0.0f;
 
     public virtual void Update()
     {
-
         if (hasBeenActivated && !IsWithinViewPort() && repeatable)
         {
             time += Time.deltaTime;
@@ -45,7 +45,7 @@ public class ViewableObj : Interactable
         }
     }
 
-    protected bool IsWithinViewPort()
+    public bool IsWithinViewPort()
     {
         Vector3 viewPortPos = Camera.main.WorldToViewportPoint(transform.position);
 

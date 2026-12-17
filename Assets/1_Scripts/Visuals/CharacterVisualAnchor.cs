@@ -73,9 +73,4 @@ public class CharacterVisualAnchor : MonoBehaviour
 
         return Quaternion.Euler(0, 0, angle);
     }
-
-    private void ScaleIcon()
-    {
-        float distance = Vector3.Distance(Camera.main.transform.position, characterToFollow.gameObject.transform.position);
-    }
 }

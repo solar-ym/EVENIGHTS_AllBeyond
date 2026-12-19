@@ -5,6 +5,7 @@ using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.UI;
 using static Enemy;
+using static UnityEngine.UI.Image;
 
 public class Character : GameEntity
 {
@@ -60,6 +61,11 @@ public class Character : GameEntity
 
     private Rigidbody2D rb;
 
+    // Pathfinding
+    private Vector3 lastPos = Vector3.zero;
+    LayerMask obstacleLayer;
+    private bool takeDetour = false;
+
     private void Awake()
     {
         INSYSACTIONS = new InputSystem_Actions();
@@ -86,6 +92,9 @@ public class Character : GameEntity
         currentHP = health;
 
         originalSpeed = speed;
+
+        lastPos = this.transform.position;
+        obstacleLayer = LayerMask.NameToLayer("Obstacle");
     }
 
     private void OnEnable()
@@ -184,10 +193,9 @@ public class Character : GameEntity
         if (target == null) return;
 
         bool insysActionMoving = INSYSACTIONS.Player.Move.ReadValue<Vector2>() != Vector2.zero;
-        Vector3 newDir = Vector3.zero;
         Vector3 trackPos = target.transform.position;
+        Vector3 newDir = FindNewDirection(trackPos);
 
-        newDir = trackPos - this.transform.position;
         newDir.Normalize();
 
         spriteRenderer.flipX = newDir.x > 0 ? true : false;
@@ -214,6 +222,33 @@ public class Character : GameEntity
             spriteRenderer.flipX = activePlayer.GetActiveIsFlipped();
         }
 
+    }
+
+    private Vector3 FindNewDirection(Vector3 trackPos)
+    {
+        lastPos = this.transform.position;
+        Vector3 headPos = lastPos + new Vector3(0.0f, 0.5f);
+        Vector3 feetPos = lastPos + new Vector3(0.0f, -0.5f);
+        Vector3 newDir = Vector3.zero;
+        newDir = trackPos - this.transform.position;
+
+        RaycastHit2D hit1 = Physics2D.Raycast(headPos, newDir, PersistentValues.agreeableDistance, LayerMask.GetMask("Obstacle"));
+        RaycastHit2D hit2 = Physics2D.Raycast(feetPos, newDir, PersistentValues.agreeableDistance, LayerMask.GetMask("Obstacle"));
+            
+        if (hit1 || hit2)
+        {
+            for (int i = 0; i < 5 && (hit1 || hit2); i++)
+            {
+                newDir = new Vector3 (-newDir.y, newDir.x, newDir.z);   // dis just turns them 90 degrees..
+                hit1 = Physics2D.Raycast(headPos, newDir, PersistentValues.agreeableDistance, LayerMask.GetMask("Obstacle"));
+                hit2 = Physics2D.Raycast(feetPos, newDir, PersistentValues.agreeableDistance, LayerMask.GetMask("Obstacle"));
+
+                Debug.DrawRay(headPos, newDir * PersistentValues.agreeableDistance, hit1 ? Color.green : Color.red);
+                Debug.DrawRay(feetPos, newDir * PersistentValues.agreeableDistance, hit2 ? Color.green : Color.red);
+            }
+        }
+
+        return newDir;
     }
 
     public bool GetFlipped()

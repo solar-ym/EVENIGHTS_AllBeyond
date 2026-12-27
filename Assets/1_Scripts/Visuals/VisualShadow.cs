@@ -58,6 +58,7 @@ public class VisualShadow : MonoBehaviour
         material.SetColor("_Color", shadowColor);
     }
 
+    // istg ill change this eventually 
     private void AdjustShadowDirection()
     {
         Vector3 direction = Vector3.one;

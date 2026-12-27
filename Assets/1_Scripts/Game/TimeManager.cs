@@ -50,7 +50,6 @@ public class TimeManager : MonoBehaviour
         {
             float t = Mathf.InverseLerp(0.0f, 0.17f, lerpScale);
             globalLight.color = Color.Lerp(timeColors[2], timeColors[3], t);
-            Debug.Log(Color.Lerp(timeColors[2], timeColors[3], t));
         }
         else if (lerpScale < 0.5f) // day
         {
